@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Warna mengikuti tema aplikasi Sahabat Lansia. */
+:root {
+  --background: #f0fdfa;
+  --foreground: #1f2937;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: #0f766e;
+  --color-brand-2: #0d9488;
+  --color-brand-ink: #0b3b37;
+  --color-brand-bg: #f0fdfa;
+  --color-brand-soft: #f0fdfa;
+  --color-brand-mint: #ccfbf1;
+  --color-brand-accent: #f59e0b;
+  --color-brand-cream: #fffaf0;
+  --font-sans: var(--font-atkinson), "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Ukuran teks yang bisa dipilih pengguna (dasar 18px, sama seperti aplikasi). */
+html {
+  font-size: 112.5%;
+}
+html[data-text-size="sm"] {
+  font-size: 100%;
+}
+html[data-text-size="lg"] {
+  font-size: 131.25%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
