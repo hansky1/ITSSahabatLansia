@@ -20,6 +20,19 @@ npm run dev
 
 Buka http://localhost:3000.
 
+## Deploy ke Vercel
+
+Repo ini sudah siap di-import ke Vercel tanpa pengaturan tambahan (Next.js terdeteksi otomatis, `/api/tutor` jadi serverless function).
+
+1. Buka https://vercel.com/new, login dengan GitHub, lalu pilih repo `ITSSahabatLansia` dan klik **Import**.
+2. Di bagian **Environment Variables**, tambahkan `GEMINI_API_KEY` dengan API key dari Google AI Studio (centang Production dan Preview). Jangan pernah menaruh key di kode.
+3. Klik **Deploy**. Setiap push ke `main` akan otomatis deploy ulang.
+
+Catatan:
+- `vercel.json` memasang region function ke `sin1` (Singapura) supaya dekat dengan pengguna di Indonesia.
+- Jika env var diubah setelah deploy, lakukan **Redeploy** agar nilai baru terpakai.
+- Pembatas 8 pertanyaan per menit dihitung per instance server, jadi di Vercel sifatnya hanya rem kasar. Untuk pemakaian lebih luas, tambahkan rate limit di Vercel Firewall.
+
 ## Environment variable
 
 | Nama | Wajib | Keterangan |
@@ -44,4 +57,4 @@ Catatan tier gratis Gemini: limit dihitung per project dan bisa berubah; cek ang
 
 - Tangkapan layar halaman setelah login (Terhubung, Pantau, kode OTP, materi terkunci). Saat ini panduannya ditulis dari keterangan resmi di aplikasi, tanpa gambar tampilan setelah masuk.
 - Langkah detail menghubungkan keluarga dan menekan check-in/SOS setelah login perlu dicek ulang dengan aplikasi aslinya.
-- Hosting ke Cloudflare (rencana: adapter OpenNext untuk Next.js; perlu dicek kompatibilitasnya saat deploy). Simpan `GEMINI_API_KEY` sebagai secret di Cloudflare.
+- Hosting: kini menargetkan Vercel (lihat bagian Deploy ke Vercel).

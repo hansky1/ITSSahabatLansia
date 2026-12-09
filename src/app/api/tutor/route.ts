@@ -4,8 +4,12 @@ import type { Lang } from "@/content/guides";
 
 const MAX_QUESTION = 500;
 
+// Dua percobaan model (utama + cadangan) masing-masing maksimal 30 detik.
+export const maxDuration = 60;
+
 // Pembatas sederhana per alamat IP (dalam memori, per instance server).
-// Cukup untuk tahap uji; ganti dengan Cloudflare Rate Limiting saat produksi.
+// Di Vercel (serverless) tiap instance punya hitungan sendiri, jadi ini hanya rem kasar.
+// Cukup untuk tahap uji ~10 pengguna; untuk produksi pakai Vercel Firewall rate limit atau KV.
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
 const hits = new Map<string, number[]>();
@@ -19,7 +23,7 @@ function limited(ip: string) {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (limited(ip)) {
     return Response.json({ error: "rate_limited" }, { status: 429 });
   }
